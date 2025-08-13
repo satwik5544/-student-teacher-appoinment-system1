@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slider</title>
+    <style>
+        /* General page styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Slider container */
+        .slider-container {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Images inside slider */
+        .slider img {
+            width: 100%;
+            display: none;
+            border-radius: 10px;
+        }
+
+        /* First image visible initially */
+        .slider img.active {
+            display: block;
+            animation: fade 1s;
+        }
+
+        /* Animation for smooth transition */
+        @keyframes fade {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+
+        /* Navigation buttons */
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            padding: 12px;
+            cursor: pointer;
+            font-size: 20px;
+            border-radius: 50%;
+        }
+
+        .prev:hover, .next:hover {
+            background: rgba(0,0,0,0.9);
+        }
+
+        /* Button positions */
+        .prev { left: 10px; }
+        .next { right: 10px; }
+
+        /* Mobile responsiveness */
+        @media (max-width: 600px) {
+            .prev, .next {
+                padding: 8px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slider-container">
+        <!-- Slider Images -->
+        <div class="slider">
+            <img src="images/img1.jpg" class="slide active" alt="Image 1">
+            <img src="images/img2.jpg" class="slide" alt="Image 2">
+            <img src="images/img3.jpg" class="slide" alt="Image 3">
+            <img src="images/img4.jpg" class="slide" alt="Image 4">
+            <img src="images/img5.jpg" class="slide" alt="Image 5">
+        </div>
+
+        <!-- Navigation Buttons -->
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+    </div>
+
+    <script>
+        // Select all slides
+        const slides = document.querySelectorAll(".slide");
+        let currentIndex = 0;
+        let slideInterval;
+
+        // Function to show a specific slide
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle("active", i === index);
+            });
+        }
+
+        // Show next slide
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slides.length;
+            showSlide(currentIndex);
+        }
+
+        // Show previous slide
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            showSlide(currentIndex);
+        }
+
+        // Auto slideshow every 3 seconds
+        function startAutoSlide() {
+            slideInterval = setInterval(nextSlide, 3000);
+        }
+
+        // Stop auto slideshow
+        function stopAutoSlide() {
+            clearInterval(slideInterval);
+        }
+
+        // Event listeners for buttons
+        document.querySelector(".next").addEventListener("click", () => {
+            nextSlide();
+            stopAutoSlide();
+            startAutoSlide();
+        });
+
+        document.querySelector(".prev").addEventListener("click", () => {
+            prevSlide();
+            stopAutoSlide();
+            startAutoSlide();
+        });
+
+        // Initialize
+        showSlide(currentIndex);
+        startAutoSlide();
+    </script>
+</body>
+</html>
